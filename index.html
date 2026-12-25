@@ -2,23 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>적성항로 — 360도 자유 비행 3D 슈팅</title>
+<title>은하 돌파 — 360도 자유 비행 3D 슈팅</title>
 <meta name="description" content="붉은 별이 함대를 삼키기 전에, 열 개의 구역을 뚫고 심장부를 파괴하세요. 360도 자유 비행 3D 우주 슈팅 게임.">
 <meta name="theme-color" content="#041114">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="적성항로">
+<meta property="og:site_name" content="은하 돌파">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="적성항로 — 360도 자유 비행 3D 슈팅">
+<meta property="og:title" content="은하 돌파 — 360도 자유 비행 3D 슈팅">
 <meta property="og:description" content="붉은 별이 함대를 삼키기 전에, 열 개의 구역을 뚫고 심장부를 파괴하세요. 브라우저에서 바로 즐기는 3D 우주 비행 슈팅 게임.">
 <meta property="og:url" content="https://stardust0543.github.io/jeokseong-hangro/">
-<meta property="og:image" content="https://stardust0543.github.io/jeokseong-hangro/og-image.jpg">
+<meta property="og:image" content="https://stardust0543.github.io/jeokseong-hangro/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="적성항로 3D 우주 전투 장면">
+<meta property="og:image:alt" content="은하 돌파 3D 우주 전투 장면">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="적성항로 — 360도 자유 비행 3D 슈팅">
+<meta name="twitter:title" content="은하 돌파 — 360도 자유 비행 3D 슈팅">
 <meta name="twitter:description" content="붉은 별이 함대를 삼키기 전에, 열 개의 구역을 뚫고 심장부를 파괴하세요.">
-<meta name="twitter:image" content="https://stardust0543.github.io/jeokseong-hangro/og-image.jpg">
+<meta name="twitter:image" content="https://stardust0543.github.io/jeokseong-hangro/og-image-v2.jpg">
 <meta name="claude:search" content="3D sci-fi space flight shooter game in Korean, an all-range dogfighter with full 360-degree free flight. Fly a starfighter through 10 stages of rising difficulty, from a cockpit or chase camera, fire lasers and homing missiles, barrel roll through enemy fire and beat a boss at the end of each stage. Dark space scenes with nebulae, a ringed planet, shipyards and a black hole.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin:22px 0 0;font
 #iprog{position:absolute;left:0;top:0;width:100%;height:3px;background:var(--ice);transform:scaleX(0);transform-origin:left}
 #icap{position:absolute;inset:auto 0 132px;margin:0;padding:0 20px;font:400 clamp(24px,3.6vw,44px)/1.25 Gugi,sans-serif;text-wrap:balance;word-break:keep-all;text-shadow:0 0 4px #000,0 2px 22px #000;opacity:0}
 #icap.on{opacity:1;transition:opacity .9s .25s}
-#iname{position:absolute;inset:17vh 0 auto;font:400 clamp(60px,12vw,170px)/1 Gugi,sans-serif;text-shadow:0 0 6px #000a,0 4px 50px #000;opacity:0}
+#iname{white-space:nowrap;position:absolute;inset:17vh 0 auto;font:400 clamp(60px,12vw,170px)/1 Gugi,sans-serif;text-shadow:0 0 6px #000a,0 4px 50px #000;opacity:0}
 #intro.end #iname{opacity:1;transition:opacity 1.4s .5s}
 #isnd{position:absolute;right:16px;top:calc(9vh + 14px);background:#041114b0;pointer-events:auto}
 #tut{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:min(520px,46vw);background:#041114d9;padding:12px 20px 18px;text-align:center}
@@ -126,7 +126,7 @@ body.touch.playing #touch{display:grid}
 <div id="fade"></div>
 <section id="intro" aria-label="오프닝"><button id="isnd" class="sub">소리 켜기</button><div id="iname"></div><p id="icap"></p><div id="ibar"><i id="iprog"></i><button class="go" id="istart">게임 시작</button><button class="sub" id="itut">튜토리얼</button><button class="sub" id="iskip">건너뛰기</button></div></section>
 <section id="title" class="panel"><div>
-  <h1>적성항로</h1>
+  <h1>은하 돌파</h1>
   <p>붉은 별이 함대를 삼키기 전에, 열 개의 구역을 뚫고 심장부를 파괴하세요.</p>
   <div id="pick"></div><div id="stages"></div>
   <div class="btns" style="justify-content:flex-start"><button class="go" id="start">게임 시작</button><button class="sub" id="tut1">튜토리얼</button><button class="sub" id="intro1">오프닝 보기</button><button class="sub" id="vw1" data-view="1">외부 시점</button><button class="sub" id="snd1">소리 켜짐</button></div>
@@ -134,7 +134,7 @@ body.touch.playing #touch{display:grid}
 </div></section>
 <section id="menu" class="panel"><div><h2></h2><div id="menuBody" class="num"></div><div class="btns" id="menuBtns"></div></div></section>
 <section id="choose" class="panel" aria-label="보급함 선택"><div><h2>보급함 확보</h2><p>하나를 고르세요</p><div id="cards"></div></div></section>
-<div id="load"><b>적성항로</b><span id="loadT">엔진을 예열하는 중</span></div>
+<div id="load"><b>은하 돌파</b><span id="loadT">엔진을 예열하는 중</span></div>
 <script>setTimeout(()=>{if(!window.game)document.getElementById('loadT').textContent='3D 엔진을 불러오지 못했습니다. 인터넷 연결과 WebGL 지원을 확인한 뒤 새로고침하세요.'},20000)</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
